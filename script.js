@@ -358,33 +358,113 @@
   }
 
   // =========================================================================
-  // MOTOR 3D INTERACTIVO (TILT + GLARE)
+  // MOTOR 3D INTERACTIVO (RATÓN + TÁCTIL MÓVIL + GIROSCOPIO)
   // =========================================================================
+  let gyroInitialized = false;
+
+  function applyTiltAtPoint(card, clientX, clientY, maxTilt) {
+    const rect = card.getBoundingClientRect();
+    if (!rect.width || !rect.height) return;
+    const px = Math.min(1, Math.max(0, (clientX - rect.left) / rect.width));
+    const py = Math.min(1, Math.max(0, (clientY - rect.top) / rect.height));
+    const rotateY = (px - 0.5) * (maxTilt * 2);
+    const rotateX = (0.5 - py) * (maxTilt * 2);
+
+    card.classList.add('is-interacting');
+    card.style.transform = `perspective(1000px) rotateX(${rotateX.toFixed(2)}deg) rotateY(${rotateY.toFixed(2)}deg) translateZ(8px)`;
+    card.style.setProperty('--mx', `${(px * 100).toFixed(1)}%`);
+    card.style.setProperty('--my', `${(py * 100).toFixed(1)}%`);
+  }
+
+  function resetTilt(card) {
+    card.classList.remove('is-interacting');
+    card.style.transform = '';
+  }
+
+  function initMobileGyroscope() {
+    if (gyroInitialized || typeof window === 'undefined' || !('DeviceOrientationEvent' in window)) return;
+    const heroStage = document.querySelector('.hero-3d-stage');
+    if (!heroStage) return;
+
+    const startListening = () => {
+      if (gyroInitialized) return;
+      gyroInitialized = true;
+      window.addEventListener(
+        'deviceorientation',
+        (ev) => {
+          if (ev.gamma === null || ev.beta === null) return;
+          if (heroStage.classList.contains('is-interacting')) return;
+          const clampedGamma = Math.max(-28, Math.min(28, ev.gamma));
+          const clampedBeta = Math.max(-24, Math.min(24, ev.beta - 42));
+          const rotateY = (clampedGamma / 28) * 12;
+          const rotateX = (-clampedBeta / 24) * 10;
+          const mx = 50 + (clampedGamma / 28) * 35;
+          const my = 50 + (clampedBeta / 24) * 35;
+
+          heroStage.style.animation = 'none';
+          heroStage.style.transform = `perspective(1000px) rotateX(${rotateX.toFixed(2)}deg) rotateY(${rotateY.toFixed(2)}deg) translateZ(6px)`;
+          heroStage.style.setProperty('--mx', `${mx.toFixed(1)}%`);
+          heroStage.style.setProperty('--my', `${my.toFixed(1)}%`);
+        },
+        { passive: true }
+      );
+    };
+
+    // En iOS 13+ se requiere un toque del usuario para activar el giroscopio
+    if (typeof DeviceOrientationEvent.requestPermission === 'function') {
+      heroStage.addEventListener(
+        'click',
+        () => {
+          DeviceOrientationEvent.requestPermission()
+            .then((res) => {
+              if (res === 'granted') startListening();
+            })
+            .catch(() => {});
+        },
+        { once: true }
+      );
+    } else {
+      startListening();
+    }
+  }
+
   function bind3DTilt(root = document) {
     const cards = root.querySelectorAll('[data-tilt]');
     cards.forEach((card) => {
       if (card.dataset.tiltBound) return;
       card.dataset.tiltBound = '1';
-      const maxTilt = Number(card.dataset.tiltMax || 8);
+      const maxTilt = Number(card.dataset.tiltMax || 9);
 
+      // Escritorio (ratón)
       card.addEventListener('mousemove', (e) => {
-        const rect = card.getBoundingClientRect();
-        const x = e.clientX - rect.left;
-        const y = e.clientY - rect.top;
-        const px = x / rect.width;
-        const py = y / rect.height;
-        const rotateY = (px - 0.5) * (maxTilt * 2);
-        const rotateX = (0.5 - py) * (maxTilt * 2);
-
-        card.style.transform = `perspective(1100px) rotateX(${rotateX.toFixed(2)}deg) rotateY(${rotateY.toFixed(2)}deg) translateZ(6px)`;
-        card.style.setProperty('--mx', `${(px * 100).toFixed(1)}%`);
-        card.style.setProperty('--my', `${(py * 100).toFixed(1)}%`);
+        applyTiltAtPoint(card, e.clientX, e.clientY, maxTilt);
       });
+      card.addEventListener('mouseleave', () => resetTilt(card));
 
-      card.addEventListener('mouseleave', () => {
-        card.style.transform = 'perspective(1100px) rotateX(0deg) rotateY(0deg) translateZ(0px)';
-      });
+      // Móvil y tablet (pantalla táctil)
+      card.addEventListener(
+        'touchstart',
+        (e) => {
+          if (e.touches && e.touches[0]) {
+            applyTiltAtPoint(card, e.touches[0].clientX, e.touches[0].clientY, maxTilt);
+          }
+        },
+        { passive: true }
+      );
+      card.addEventListener(
+        'touchmove',
+        (e) => {
+          if (e.touches && e.touches[0]) {
+            applyTiltAtPoint(card, e.touches[0].clientX, e.touches[0].clientY, maxTilt);
+          }
+        },
+        { passive: true }
+      );
+      card.addEventListener('touchend', () => resetTilt(card), { passive: true });
+      card.addEventListener('touchcancel', () => resetTilt(card), { passive: true });
     });
+
+    initMobileGyroscope();
   }
 
   // =========================================================================
