@@ -181,9 +181,9 @@
         },
         {
           id: 'faq-5',
-          keywords: 'contacto, telefono, whatsapp, correo, gmail, carolina',
+          keywords: 'contacto, telefono, whatsapp, carolina',
           question: 'Contacto de Carolina',
-          answer: 'Puedes contactar directamente con Carolina López en Centro Luci Nail al WhatsApp/Teléfono 613 369 630 o al correo cl1820508@gmail.com.',
+          answer: 'Puedes contactar directamente con Carolina López en Centro Luci Nail por WhatsApp o teléfono al 613 369 630.',
         },
       ],
     };
@@ -535,7 +535,7 @@
 
   function clientReceiptMessage(app) {
     const code = app.id.slice(-6).toUpperCase();
-    return `💖 *¡GRACIAS POR TU RESERVA EN ${SALON.name.toUpperCase()}!* 💅✨\nCódigo de cita: #${code}\n• *Clienta:* ${app.clientName}\n• *Servicio:* ${app.service} (${app.price || ''})\n• *Fecha:* ${formatDateES(app.date)} a las ${app.time}\n• *Notas:* ${app.notes || 'Ninguna'}\n• *Atiende:* ${SALON.owner}\n• *WhatsApp:* ${SALON.phoneRaw}\n• *Correo:* ${SALON.email}\n• *Horario:* ${state.scheduleText}\n\n¡Será un placer atenderte y dejar tus uñas preciosas! 🌸💜`;
+    return `💖 *¡GRACIAS POR TU RESERVA EN ${SALON.name.toUpperCase()}!* 💅✨\nCódigo de cita: #${code}\n• *Clienta:* ${app.clientName}\n• *Servicio:* ${app.service} (${app.price || ''})\n• *Fecha:* ${formatDateES(app.date)} a las ${app.time}\n• *Notas:* ${app.notes || 'Ninguna'}\n• *Atiende:* ${SALON.owner}\n• *WhatsApp:* ${SALON.phoneRaw}\n• *Horario:* ${state.scheduleText}\n\n¡Será un placer atenderte y dejar tus uñas preciosas! 🌸💜`;
   }
 
   // =========================================================================
@@ -1175,7 +1175,7 @@
         return faq.answer === 'DYNAMIC_PRICES' ? getPriceSummaryText() : faq.answer;
       }
     }
-    return `¡Gracias por escribir a ${SALON.name}! 💅 Para atención directa escribe a Carolina López por WhatsApp al 613 369 630 o al correo cl1820508@gmail.com.`;
+    return `¡Gracias por escribir a ${SALON.name}! 💅 Para atención directa escribe a Carolina López por WhatsApp o teléfono al 613 369 630.`;
   }
 
   function renderChatChips() {
