@@ -236,18 +236,24 @@
               </button>
             </form>
 
-            <!-- Acciones rápidas tras reservar -->
+            <!-- Comprobante de cita para la clienta -->
             <div class="post-booking-box hidden" id="postBookingBox">
               <div class="post-booking-header">
-                <strong>✓ ¡Reserva registrada en el calendario de Carolina!</strong>
-                <span id="postBookingSummary"></span>
+                <div class="receipt-badge">✓ CITA RESERVADA Y GUARDADA</div>
+                <strong id="postBookingTitle">¡Gracias por reservar en Centro Luci Nail!</strong>
+                <div class="receipt-details" id="postBookingSummary"></div>
               </div>
-              <p class="post-booking-tip">Envía tu confirmación a Carolina por WhatsApp o Gmail y añádela también a tu calendario:</p>
+              <p class="post-booking-tip">Guarda tu comprobante o envíatelo ahora mismo:</p>
               <div class="post-booking-actions">
-                <a id="pbWhatsappSalon" href="#" target="_blank" rel="noopener noreferrer" class="btn btn-whatsapp-sm">Confirmar por WhatsApp</a>
-                <a id="pbGmail" href="#" target="_blank" rel="noopener noreferrer" class="btn btn-gmail-sm">Enviar por Gmail</a>
-                <a id="pbGcal" href="#" target="_blank" rel="noopener noreferrer" class="btn btn-cal-sm">+ Google Calendar</a>
+                <a id="pbWhatsappClient" href="#" target="_blank" rel="noopener noreferrer" class="btn btn-whatsapp-sm">📲 Enviarme a mi WhatsApp</a>
+                <a id="pbGmailClient" href="#" target="_blank" rel="noopener noreferrer" class="btn btn-gmail-sm">✉️ Enviarme a mi Correo</a>
+                <a id="pbGcal" href="#" target="_blank" rel="noopener noreferrer" class="btn btn-cal-sm">📅 + Google Calendar</a>
                 <button type="button" id="pbIcsBtn" class="btn btn-outline-sm">Descargar .ICS</button>
+                <button type="button" id="pbCopyReceiptBtn" class="btn btn-outline-sm">📋 Copiar comprobante</button>
+              </div>
+              <div class="post-booking-owner-row">
+                <span>¿Quieres avisar directamente a Carolina?</span>
+                <a id="pbWhatsappSalon" href="#" target="_blank" rel="noopener noreferrer" class="btn btn-outline-sm">💬 Enviar a Carolina (613 369 630)</a>
               </div>
             </div>
           </div>

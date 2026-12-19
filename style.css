@@ -1807,10 +1807,47 @@ button, input, select, textarea {
 }
 
 .post-booking-tip {
-  margin: 8px 0 0;
-  font-size: 0.84rem;
-  font-weight: 600;
+  margin: 12px 0 0;
+  font-size: 0.86rem;
+  font-weight: 700;
   color: var(--plum-900);
+}
+
+.receipt-badge {
+  display: inline-block;
+  padding: 4px 12px;
+  border-radius: 999px;
+  background: linear-gradient(135deg, #169c5b, #0f7645);
+  color: #fff;
+  font-size: 0.74rem;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  margin-bottom: 8px;
+}
+
+.receipt-details {
+  margin-top: 8px;
+  padding: 12px 14px;
+  border-radius: 14px;
+  background: #ffffff;
+  border: 1px dashed var(--plum-500);
+  font-size: 0.86rem;
+  color: var(--text-main);
+  line-height: 1.55;
+}
+
+.post-booking-owner-row {
+  margin-top: 14px;
+  padding-top: 12px;
+  border-top: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--text-muted);
 }
 
 /* ==========================================================================

@@ -474,8 +474,9 @@
     return `https://wa.me/${normalizePhone(phone)}?text=${encodeURIComponent(message)}`;
   }
 
-  function buildGmailURL(to, subject, body) {
-    return `https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(to || SALON.email)}&su=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+  function buildGmailURL(to, subject, body, cc = '') {
+    const ccParam = cc ? `&cc=${encodeURIComponent(cc)}` : '';
+    return `https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(to || SALON.email)}${ccParam}&su=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
   }
 
   function buildGoogleCalendarURL(app) {
@@ -529,6 +530,11 @@
 
   function appointmentMessage(app) {
     return `Hola ${SALON.owner} 💅✨\nHe reservado mi cita en *${SALON.name}*:\n• Clienta: ${app.clientName}\n• Servicio: ${app.service} (${app.price || ''})\n• Fecha: ${formatDateES(app.date)} a las ${app.time}\n• Teléfono: ${app.clientPhone}\n• Notas: ${app.notes || 'Ninguna'}`;
+  }
+
+  function clientReceiptMessage(app) {
+    const code = app.id.slice(-6).toUpperCase();
+    return `💅 *COMPROBANTE DE CITA — ${SALON.name}*\nCódigo: #${code}\n• Clienta: ${app.clientName}\n• Servicio: ${app.service} (${app.price || ''})\n• Fecha: ${formatDateES(app.date)} a las ${app.time}\n• Notas: ${app.notes || 'Ninguna'}\n• Atiende: ${SALON.owner}\n• Teléfono / WhatsApp: ${SALON.phoneRaw}\n• Correo: ${SALON.email}\n• Horario: ${state.scheduleText}\n\n¡Te esperamos en ${SALON.name}! ✨`;
   }
 
   // =========================================================================
@@ -1420,19 +1426,46 @@
       ownerCalDate = new Date(y, m - 1, 1);
       renderClientCalendar();
 
-      const msg = appointmentMessage(newApp);
-      document.getElementById('postBookingSummary').textContent =
-        `${newApp.clientName} · ${newApp.service} el ${formatDateES(newApp.date)} a las ${newApp.time}`;
-      document.getElementById('pbWhatsappSalon').href = buildWhatsAppURL(SALON.phoneIntl, msg);
-      document.getElementById('pbGmail').href = buildGmailURL(SALON.email, `Nueva cita ${SALON.name} - ${newApp.clientName}`, msg);
+      const ownerMsg = appointmentMessage(newApp);
+      const clientReceipt = clientReceiptMessage(newApp);
+      const code = newApp.id.slice(-6).toUpperCase();
+
+      document.getElementById('postBookingTitle').textContent = `¡Gracias, ${newApp.clientName}! Tu cita está reservada`;
+      document.getElementById('postBookingSummary').innerHTML = `
+        <div><strong>Código de reserva:</strong> #${escapeHTML(code)}</div>
+        <div><strong>Servicio:</strong> ${escapeHTML(newApp.service)} (${escapeHTML(newApp.price || '')})</div>
+        <div><strong>Fecha y hora:</strong> ${escapeHTML(formatDateES(newApp.date))} a las <strong>${escapeHTML(newApp.time)}</strong></div>
+        <div><strong>Centro:</strong> ${SALON.name} · ${SALON.owner} (${SALON.phoneRaw})</div>
+      `;
+
+      // Enlaces directos PARA LA CLIENTA (su WhatsApp y su correo) + aviso opcional a Carolina
+      document.getElementById('pbWhatsappClient').href = buildWhatsAppURL(newApp.clientPhone, clientReceipt);
+      document.getElementById('pbGmailClient').href = buildGmailURL(
+        newApp.clientEmail || SALON.email,
+        `Comprobante de tu cita en ${SALON.name} (#${code})`,
+        clientReceipt,
+        newApp.clientEmail ? SALON.email : ''
+      );
+      document.getElementById('pbWhatsappSalon').href = buildWhatsAppURL(SALON.phoneIntl, ownerMsg);
       document.getElementById('pbGcal').href = buildGoogleCalendarURL(newApp);
       document.getElementById('pbIcsBtn').onclick = () => downloadICS(newApp, `cita-luci-nail-${newApp.date}.ics`);
-      document.getElementById('postBookingBox').classList.remove('hidden');
+      document.getElementById('pbCopyReceiptBtn').onclick = async () => {
+        try {
+          await navigator.clipboard.writeText(clientReceipt);
+          showToast('Comprobante copiado al portapapeles 📋');
+        } catch {
+          showToast('Selecciona y copia el comprobante en pantalla');
+        }
+      };
+
+      const box = document.getElementById('postBookingBox');
+      box.classList.remove('hidden');
+      box.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
 
       e.target.reset();
       document.getElementById('appointmentDate').value = clientSelectedISO;
       document.getElementById('appointmentTime').value = '10:30';
-      showToast(isCloudConnected ? '¡Reserva guardada en la nube en el calendario de Carolina! ☁️' : '¡Reserva guardada!');
+      showToast(isCloudConnected ? '¡Cita confirmada! Ya tienes tu comprobante abajo 💅' : '¡Reserva guardada!');
     });
 
     // Navegación calendario clienta
