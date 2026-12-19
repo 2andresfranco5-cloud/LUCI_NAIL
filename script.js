@@ -529,12 +529,13 @@
   }
 
   function appointmentMessage(app) {
-    return `Hola ${SALON.owner} 💅✨\nHe reservado mi cita en *${SALON.name}*:\n• Clienta: ${app.clientName}\n• Servicio: ${app.service} (${app.price || ''})\n• Fecha: ${formatDateES(app.date)} a las ${app.time}\n• Teléfono: ${app.clientPhone}\n• Notas: ${app.notes || 'Ninguna'}`;
+    const code = app.id.slice(-6).toUpperCase();
+    return `¡Hola ${SALON.owner}! 💅✨💖\nAcabo de reservar mi cita en *${SALON.name}* y me hace mucha ilusión ir a consentir mis uñas contigo 🌸\n\n📋 *Información de mi reserva* (#${code}):\n• *Clienta:* ${app.clientName}\n• *Servicio:* ${app.service} (${app.price || ''})\n• *Fecha:* ${formatDateES(app.date)}\n• *Hora:* ${app.time}\n• *Teléfono:* ${app.clientPhone}\n• *Notas:* ${app.notes || 'Ninguna'}\n\n¡Muchas gracias por tu atención! Quedo pendiente de tu confirmación 💜✨`;
   }
 
   function clientReceiptMessage(app) {
     const code = app.id.slice(-6).toUpperCase();
-    return `💅 *COMPROBANTE DE CITA — ${SALON.name}*\nCódigo: #${code}\n• Clienta: ${app.clientName}\n• Servicio: ${app.service} (${app.price || ''})\n• Fecha: ${formatDateES(app.date)} a las ${app.time}\n• Notas: ${app.notes || 'Ninguna'}\n• Atiende: ${SALON.owner}\n• Teléfono / WhatsApp: ${SALON.phoneRaw}\n• Correo: ${SALON.email}\n• Horario: ${state.scheduleText}\n\n¡Te esperamos en ${SALON.name}! ✨`;
+    return `💖 *¡GRACIAS POR TU RESERVA EN ${SALON.name.toUpperCase()}!* 💅✨\nCódigo de cita: #${code}\n• *Clienta:* ${app.clientName}\n• *Servicio:* ${app.service} (${app.price || ''})\n• *Fecha:* ${formatDateES(app.date)} a las ${app.time}\n• *Notas:* ${app.notes || 'Ninguna'}\n• *Atiende:* ${SALON.owner}\n• *WhatsApp:* ${SALON.phoneRaw}\n• *Correo:* ${SALON.email}\n• *Horario:* ${state.scheduleText}\n\n¡Será un placer atenderte y dejar tus uñas preciosas! 🌸💜`;
   }
 
   // =========================================================================
@@ -1429,16 +1430,19 @@
       const ownerMsg = appointmentMessage(newApp);
       const clientReceipt = clientReceiptMessage(newApp);
       const code = newApp.id.slice(-6).toUpperCase();
+      const ownerWaUrl = buildWhatsAppURL(SALON.phoneIntl, ownerMsg);
 
-      document.getElementById('postBookingTitle').textContent = `¡Gracias, ${newApp.clientName}! Tu cita está reservada`;
+      document.getElementById('postBookingTitle').textContent = `¡Gracias de corazón, ${newApp.clientName}! 💖 Tu cita está reservada`;
+      document.getElementById('postBookingWelcome').textContent =
+        `Será un placer atenderte en ${SALON.name}. Ya guardamos tu cita en el calendario de Carolina y ahora te llevamos a su WhatsApp para enviársela.`;
       document.getElementById('postBookingSummary').innerHTML = `
         <div><strong>Código de reserva:</strong> #${escapeHTML(code)}</div>
         <div><strong>Servicio:</strong> ${escapeHTML(newApp.service)} (${escapeHTML(newApp.price || '')})</div>
         <div><strong>Fecha y hora:</strong> ${escapeHTML(formatDateES(newApp.date))} a las <strong>${escapeHTML(newApp.time)}</strong></div>
-        <div><strong>Centro:</strong> ${SALON.name} · ${SALON.owner} (${SALON.phoneRaw})</div>
+        <div><strong>Atiende:</strong> ${SALON.owner} · WhatsApp ${SALON.phoneRaw}</div>
       `;
 
-      // Enlaces directos PARA LA CLIENTA (su WhatsApp y su correo) + aviso opcional a Carolina
+      document.getElementById('pbWhatsappSalon').href = ownerWaUrl;
       document.getElementById('pbWhatsappClient').href = buildWhatsAppURL(newApp.clientPhone, clientReceipt);
       document.getElementById('pbGmailClient').href = buildGmailURL(
         newApp.clientEmail || SALON.email,
@@ -1446,7 +1450,6 @@
         clientReceipt,
         newApp.clientEmail ? SALON.email : ''
       );
-      document.getElementById('pbWhatsappSalon').href = buildWhatsAppURL(SALON.phoneIntl, ownerMsg);
       document.getElementById('pbGcal').href = buildGoogleCalendarURL(newApp);
       document.getElementById('pbIcsBtn').onclick = () => downloadICS(newApp, `cita-luci-nail-${newApp.date}.ics`);
       document.getElementById('pbCopyReceiptBtn').onclick = async () => {
@@ -1465,7 +1468,18 @@
       e.target.reset();
       document.getElementById('appointmentDate').value = clientSelectedISO;
       document.getElementById('appointmentTime').value = '10:30';
-      showToast(isCloudConnected ? '¡Cita confirmada! Ya tienes tu comprobante abajo 💅' : '¡Reserva guardada!');
+      showToast('¡Cita reservada! Abriendo WhatsApp de Carolina... 💬💅');
+
+      // Abrir automáticamente el WhatsApp de la dueña con el mensaje agradable y la reserva
+      setTimeout(() => {
+        const isMobile = /Android|iPhone|iPad|iPod/i.test(navigator.userAgent);
+        if (isMobile) {
+          window.location.href = ownerWaUrl;
+        } else {
+          const win = window.open(ownerWaUrl, '_blank', 'noopener,noreferrer');
+          if (!win) window.location.href = ownerWaUrl;
+        }
+      }, 900);
     });
 
     // Navegación calendario clienta
