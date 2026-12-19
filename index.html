@@ -1,0 +1,770 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Centro Luci Nail | Carolina López — Estética Profesional de Uñas</title>
+  <meta name="description" content="Centro Luci Nail por Carolina López. Manicure, Pedicure, Nivelación Base Rubber, Acrigel y Retoques. Reserva tu cita online." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- Fondo ambiental 3D -->
+  <div class="ambient-bg" aria-hidden="true">
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+    <div class="orb orb-3"></div>
+    <div class="orb orb-gold"></div>
+  </div>
+
+  <!-- Navegación Principal -->
+  <header class="navbar" id="navbar">
+    <div class="container nav-inner">
+      <a href="#inicio" class="brand" id="brandHomeLink">
+        <span class="brand-emblem" aria-hidden="true">✦</span>
+        <span class="brand-text">
+          <strong>LUCI NAIL</strong>
+          <small>por Carolina López</small>
+        </span>
+      </a>
+
+      <nav class="nav-links" id="navLinks" aria-label="Navegación principal">
+        <a href="#servicios">Servicios y Precios</a>
+        <a href="#galeria">Galería</a>
+        <a href="#citas">Pedir Cita</a>
+        <a href="#contacto">Contacto</a>
+      </nav>
+
+      <div class="nav-actions">
+        <a href="https://wa.me/34613369630?text=Hola%20Carolina%2C%20quiero%20informaci%C3%B3n%20sobre%20Centro%20Luci%20Nail" target="_blank" rel="noopener noreferrer" class="btn btn-whatsapp-sm">
+          WhatsApp
+        </a>
+        <button type="button" class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Abrir menú">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- =====================================================================
+       VISTA PÚBLICA PARA CLIENTAS
+       ===================================================================== -->
+  <main id="clientView">
+    <!-- HERO 3D -->
+    <section class="hero section" id="inicio">
+      <div class="container hero-grid">
+        <div class="hero-content">
+          <div class="pill-badge">
+            <span class="dot"></span>
+            Estética de Uñas Profesional · Carolina López
+          </div>
+          <h1 class="hero-title">
+            Elegancia en cada <span class="gradient-text">detalle</span> de tus uñas
+          </h1>
+          <p class="hero-subtitle">
+            En <strong>Centro Luci Nail</strong> cuidamos tus manos y pies con técnicas modernas de
+            <strong>Manicure, Pedicure, Nivelación Base Rubber, Acrigel y Retoques</strong>.
+            Reserva tu cita en segundos y recibe confirmación por WhatsApp y Gmail.
+          </p>
+
+          <div class="hero-cta-group">
+            <a href="#citas" class="btn btn-primary btn-3d">Reservar Cita Ahora</a>
+            <a href="#servicios" class="btn btn-secondary btn-3d">Ver Precios</a>
+            <a href="https://wa.me/34613369630?text=Hola%20Carolina%2C%20me%20gustar%C3%ADa%20pedir%20una%20cita%20en%20Luci%20Nail" target="_blank" rel="noopener noreferrer" class="btn btn-ghost">
+              📞 613 369 630
+            </a>
+          </div>
+
+          <div class="hero-stats">
+            <div class="stat-card tilt-card" data-tilt>
+              <strong>5 Servicios</strong>
+              <span>Cuidado integral de manos y pies</span>
+            </div>
+            <div class="stat-card tilt-card" data-tilt>
+              <strong>100%</strong>
+              <span>Atención personalizada por Carolina</span>
+            </div>
+            <div class="stat-card tilt-card" data-tilt>
+              <strong>Retoques</strong>
+              <span>Recordatorios cada 15, 21 o 30 días</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Escenario 3D del Hero -->
+        <div class="hero-stage-wrapper">
+          <div class="hero-3d-stage tilt-card" data-tilt data-tilt-max="12">
+            <div class="stage-glare"></div>
+            <div class="hero-photo-frame">
+              <img src="public/images/hero-nails.jpg" alt="Diseño profesional de uñas en tonos morado lavanda, rosa palo y dorado - Centro Luci Nail" />
+            </div>
+
+            <div class="floating-card fc-top-left">
+              <span class="fc-icon">💅</span>
+              <div>
+                <strong>Base Rubber &amp; Acrigel</strong>
+                <small>Brillo espejo y larga duración</small>
+              </div>
+            </div>
+
+            <div class="floating-card fc-bottom-right">
+              <span class="fc-icon">📅</span>
+              <div>
+                <strong>Reserva en 1 minuto</strong>
+                <small>Confirmación por WhatsApp y Gmail</small>
+              </div>
+            </div>
+
+            <div class="floating-badge-gold">
+              <span>✦</span> Luci Nail
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SERVICIOS Y PRECIOS -->
+    <section class="section services-section" id="servicios">
+      <div class="container">
+        <div class="section-header">
+          <span class="eyebrow">Carta de Servicios</span>
+          <h2>Nuestros Servicios y Precios</h2>
+          <p>
+            Elige el tratamiento ideal para ti y pulsa en <strong>Reservar</strong> para agendar tu cita al instante.
+          </p>
+        </div>
+
+        <div class="services-grid" id="servicesGrid"></div>
+      </div>
+    </section>
+
+    <!-- GALERÍA DE CLIENTAS (SOLO VISUALIZACIÓN PÚBLICA) -->
+    <section class="section gallery-section" id="galeria">
+      <div class="container">
+        <div class="section-header">
+          <span class="eyebrow">Resultados Reales</span>
+          <h2>Galería de Nuestras Clientas</h2>
+          <p>Inspírate con nuestros diseños en morado, rosa palo, francés dorado, Base Rubber y Acrigel.</p>
+        </div>
+
+        <div class="gallery-filters" id="galleryFilters">
+          <button type="button" class="filter-pill active" data-filter="Todos">Todos</button>
+          <button type="button" class="filter-pill" data-filter="Manicure">Manicure</button>
+          <button type="button" class="filter-pill" data-filter="Pedicure">Pedicure</button>
+          <button type="button" class="filter-pill" data-filter="Nivelación Base Rubber">Base Rubber</button>
+          <button type="button" class="filter-pill" data-filter="Acrigel">Acrigel</button>
+          <button type="button" class="filter-pill" data-filter="Retoque">Retoque</button>
+        </div>
+
+        <div class="gallery-grid" id="galleryGrid"></div>
+      </div>
+    </section>
+
+    <!-- PEDIR CITA (VISTA CLIENTA) -->
+    <section class="section booking-section" id="citas">
+      <div class="container">
+        <div class="section-header">
+          <span class="eyebrow">Reserva Online</span>
+          <h2>Pide tu Cita en Centro Luci Nail</h2>
+          <p>
+            Completa tus datos y tu reserva quedará <strong>guardada automáticamente en el calendario de Carolina</strong>.
+          </p>
+        </div>
+
+        <div class="booking-layout">
+          <!-- Formulario de Reserva de Clienta -->
+          <div class="glass-panel booking-form-card">
+            <div class="panel-title-row">
+              <h3>Reservar mi Cita</h3>
+              <span class="badge-soft">Se guarda en la agenda</span>
+            </div>
+
+            <form id="bookingForm" class="styled-form">
+              <div class="form-row">
+                <div class="form-group">
+                  <label for="clientName">Tu nombre completo *</label>
+                  <input type="text" id="clientName" required placeholder="Ej. María García" />
+                </div>
+                <div class="form-group">
+                  <label for="clientPhone">Tu teléfono / WhatsApp *</label>
+                  <input type="tel" id="clientPhone" required placeholder="Ej. 613369630" />
+                </div>
+              </div>
+
+              <div class="form-row">
+                <div class="form-group">
+                  <label for="clientEmail">Tu correo (Gmail)</label>
+                  <input type="email" id="clientEmail" placeholder="tuemail@gmail.com" />
+                </div>
+                <div class="form-group">
+                  <label for="serviceSelect">Servicio deseado *</label>
+                  <select id="serviceSelect" required></select>
+                </div>
+              </div>
+
+              <div class="form-row">
+                <div class="form-group">
+                  <label for="appointmentDate">Fecha *</label>
+                  <input type="date" id="appointmentDate" required />
+                </div>
+                <div class="form-group">
+                  <label for="appointmentTime">Hora *</label>
+                  <input type="time" id="appointmentTime" required value="10:30" />
+                </div>
+              </div>
+
+              <div class="form-row">
+                <div class="form-group">
+                  <label for="reminderInterval">¿Quieres recordatorio de retoque?</label>
+                  <select id="reminderInterval">
+                    <option value="15">Sí, cada 15 días</option>
+                    <option value="21" selected>Sí, cada 21 días (Recomendado)</option>
+                    <option value="30">Sí, cada 30 días</option>
+                    <option value="0">No necesito recordatorio</option>
+                  </select>
+                </div>
+                <div class="form-group">
+                  <label for="appointmentNotes">Diseño o comentario (opcional)</label>
+                  <input type="text" id="appointmentNotes" placeholder="Ej. Rosa palo con detalle dorado" />
+                </div>
+              </div>
+
+              <button type="submit" class="btn btn-primary btn-3d btn-full">
+                Confirmar y Guardar mi Cita
+              </button>
+            </form>
+
+            <!-- Acciones rápidas tras reservar -->
+            <div class="post-booking-box hidden" id="postBookingBox">
+              <div class="post-booking-header">
+                <strong>✓ ¡Reserva registrada en el calendario de Carolina!</strong>
+                <span id="postBookingSummary"></span>
+              </div>
+              <p class="post-booking-tip">Envía tu confirmación a Carolina por WhatsApp o Gmail y añádela también a tu calendario:</p>
+              <div class="post-booking-actions">
+                <a id="pbWhatsappSalon" href="#" target="_blank" rel="noopener noreferrer" class="btn btn-whatsapp-sm">Confirmar por WhatsApp</a>
+                <a id="pbGmail" href="#" target="_blank" rel="noopener noreferrer" class="btn btn-gmail-sm">Enviar por Gmail</a>
+                <a id="pbGcal" href="#" target="_blank" rel="noopener noreferrer" class="btn btn-cal-sm">+ Google Calendar</a>
+                <button type="button" id="pbIcsBtn" class="btn btn-outline-sm">Descargar .ICS</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Calendario de Disponibilidad para la Clienta (SIN datos privados de otras clientas) -->
+          <div class="glass-panel calendar-card">
+            <div class="calendar-header">
+              <div>
+                <h3 id="clientCalendarMonthLabel">Disponibilidad</h3>
+                <small>Haz clic en un día para elegir tu fecha</small>
+              </div>
+              <div class="calendar-nav">
+                <button type="button" class="icon-btn" id="clientPrevMonthBtn" aria-label="Mes anterior">‹</button>
+                <button type="button" class="btn btn-outline-sm" id="clientTodayBtn">Hoy</button>
+                <button type="button" class="icon-btn" id="clientNextMonthBtn" aria-label="Mes siguiente">›</button>
+              </div>
+            </div>
+
+            <div class="calendar-weekdays">
+              <span>Lun</span><span>Mar</span><span>Mié</span><span>Jue</span><span>Vie</span><span>Sáb</span><span>Dom</span>
+            </div>
+            <div class="calendar-grid" id="clientCalendarGrid"></div>
+
+            <div class="calendar-day-detail">
+              <div class="day-detail-header">
+                <strong id="clientSelectedDayTitle">Día seleccionado</strong>
+                <span class="badge-soft" id="clientSelectedDayStatus">Disponible</span>
+              </div>
+              <p class="muted-text" id="clientSelectedDayInfo" style="margin:6px 0 0">
+                Selecciona la hora que prefieras en el formulario. Tu cita se guardará al instante en el calendario de Carolina López.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTACTO DIRECTO -->
+    <section class="section contact-section" id="contacto">
+      <div class="container">
+        <div class="contact-banner tilt-card" data-tilt data-tilt-max="5">
+          <div class="contact-info">
+            <span class="eyebrow">Contacto Directo</span>
+            <h2>Centro Luci Nail — Carolina López</h2>
+            <p>¿Tienes una consulta especial o quieres un diseño personalizado? Escríbenos directamente y te responderemos enseguida.</p>
+            <div class="contact-details">
+              <div class="contact-item">
+                <span class="ci-icon">📞</span>
+                <div>
+                  <small>Teléfono / WhatsApp</small>
+                  <strong><a href="tel:+34613369630">613 369 630</a></strong>
+                </div>
+              </div>
+              <div class="contact-item">
+                <span class="ci-icon">✉️</span>
+                <div>
+                  <small>Correo Gmail</small>
+                  <strong><a href="mailto:cl1820508@gmail.com">cl1820508@gmail.com</a></strong>
+                </div>
+              </div>
+              <div class="contact-item">
+                <span class="ci-icon">🕒</span>
+                <div>
+                  <small>Horario de atención</small>
+                  <strong id="publicScheduleText">Lunes a Sábado · 10:00 – 20:00 (con cita previa)</strong>
+                </div>
+              </div>
+              <div class="contact-item">
+                <span class="ci-icon">📍</span>
+                <div>
+                  <small>Ubicación</small>
+                  <strong><a id="publicLocationLink" href="https://www.google.com/maps/search/?api=1&query=Centro+Luci+Nail" target="_blank" rel="noopener noreferrer">Centro Luci Nail · Ver en Google Maps</a></strong>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="contact-cta-stack">
+            <a href="https://wa.me/34613369630?text=Hola%20Carolina%2C%20te%20escribo%20desde%20la%20web%20de%20Centro%20Luci%20Nail" target="_blank" rel="noopener noreferrer" class="btn btn-whatsapp btn-3d">
+              Escribir por WhatsApp
+            </a>
+            <a href="https://mail.google.com/mail/?view=cm&fs=1&to=cl1820508@gmail.com&su=Consulta%20Centro%20Luci%20Nail" target="_blank" rel="noopener noreferrer" class="btn btn-gmail btn-3d">
+              Enviar mensaje por Gmail
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- =====================================================================
+       PANEL PRIVADO EXCLUSIVO PARA LA DUEÑA (CAROLINA LÓPEZ)
+       ===================================================================== -->
+  <section id="ownerDashboard" class="owner-dashboard hidden">
+    <div class="container">
+      <div class="owner-topbar">
+        <div>
+          <span class="eyebrow">Área Privada de Gestión · <span id="cloudStatusBadge">☁️ Conectando con Supabase...</span></span>
+          <h2>Panel de Carolina López — Centro Luci Nail</h2>
+          <p>Todas las reservas de tus clientas desde cualquier móvil se guardan automáticamente aquí en tu calendario en la nube.</p>
+        </div>
+        <div class="owner-topbar-actions">
+          <button type="button" class="btn btn-secondary" id="exportAllIcsBtn">📅 Exportar Todo (.ICS)</button>
+          <button type="button" class="btn btn-primary" id="backToClientViewBtn">← Ver Web Pública</button>
+          <button type="button" class="btn btn-danger-sm" id="logoutOwnerBtn">Cerrar Sesión</button>
+        </div>
+      </div>
+
+      <!-- KPIs rápidos para la dueña -->
+      <div class="owner-kpis">
+        <div class="kpi-box">
+          <small>Citas Activas</small>
+          <strong id="kpiAppointments">0</strong>
+        </div>
+        <div class="kpi-box">
+          <small>Pendientes de Confirmar</small>
+          <strong id="kpiPending">0</strong>
+        </div>
+        <div class="kpi-box">
+          <small>Recordatorios de Retoque</small>
+          <strong id="kpiReminders">0</strong>
+        </div>
+        <div class="kpi-box">
+          <small>Fotos en Galería</small>
+          <strong id="kpiGallery">0</strong>
+        </div>
+      </div>
+
+      <!-- Pestañas del Panel de la Dueña -->
+      <div class="tabs-bar owner-tabs-bar">
+        <button type="button" class="owner-tab-btn active" data-owner-tab="ownerCalendarTab">📅 Calendario &amp; Citas</button>
+        <button type="button" class="owner-tab-btn" data-owner-tab="ownerRemindersTab">🔔 Recordatorios de Retoque</button>
+        <button type="button" class="owner-tab-btn" data-owner-tab="ownerGalleryTab">📸 Galería de Clientas</button>
+        <button type="button" class="owner-tab-btn" data-owner-tab="ownerPricesTab">💅 Precios y Servicios</button>
+        <button type="button" class="owner-tab-btn" data-owner-tab="ownerSettingsTab">💬 Chat y Seguridad (PIN)</button>
+      </div>
+
+      <!-- TAB 1 DUEÑA: CALENDARIO PRIVADO Y TODAS LAS CITAS -->
+      <div class="owner-tab-panel active" id="ownerCalendarTab">
+        <div class="owner-calendar-layout">
+          <div class="glass-panel calendar-card">
+            <div class="calendar-header">
+              <div>
+                <h3 id="ownerCalendarMonthLabel">Calendario de Carolina</h3>
+                <small>Todas las reservas de clientas quedan guardadas aquí</small>
+              </div>
+              <div class="calendar-nav">
+                <button type="button" class="icon-btn" id="ownerPrevMonthBtn" aria-label="Mes anterior">‹</button>
+                <button type="button" class="btn btn-outline-sm" id="ownerTodayBtn">Hoy</button>
+                <button type="button" class="icon-btn" id="ownerNextMonthBtn" aria-label="Mes siguiente">›</button>
+              </div>
+            </div>
+
+            <div class="calendar-weekdays">
+              <span>Lun</span><span>Mar</span><span>Mié</span><span>Jue</span><span>Vie</span><span>Sáb</span><span>Dom</span>
+            </div>
+            <div class="calendar-grid" id="ownerCalendarGrid"></div>
+
+            <div class="calendar-day-detail">
+              <div class="day-detail-header">
+                <strong id="ownerSelectedDayTitle">Citas del día</strong>
+                <span class="badge-soft" id="ownerSelectedDayCount">0 citas</span>
+              </div>
+              <div id="ownerSelectedDayList" class="mini-appointments-list"></div>
+            </div>
+          </div>
+
+          <div class="glass-panel">
+            <div class="panel-title-row">
+              <h3>Control de Todas las Citas</h3>
+              <span class="badge-soft" id="ownerTotalAppsBadge">0 citas</span>
+            </div>
+            <div class="toolbar">
+              <input type="search" id="searchAppointments" class="search-input" placeholder="Buscar clienta, teléfono o servicio..." />
+              <select id="filterStatus" class="select-input">
+                <option value="Todas">Todos los estados</option>
+                <option value="Pendiente">Pendiente</option>
+                <option value="Confirmada">Confirmada</option>
+                <option value="Completada">Completada</option>
+                <option value="Cancelada">Cancelada</option>
+              </select>
+            </div>
+            <div class="cards-list single-col-cards" id="appointmentsList"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- TAB 2 DUEÑA: RECORDATORIOS DE RETOQUE -->
+      <div class="owner-tab-panel" id="ownerRemindersTab">
+        <div class="glass-panel">
+          <div class="toolbar">
+            <input type="search" id="searchReminders" class="search-input" placeholder="Buscar recordatorio por clienta..." />
+            <button type="button" class="btn btn-primary btn-3d" id="openNewReminderBtn">
+              + Nuevo Recordatorio
+            </button>
+          </div>
+          <div class="cards-list" id="remindersList"></div>
+        </div>
+      </div>
+
+      <!-- TAB 3 DUEÑA: GALERÍA ADMIN -->
+      <div class="owner-tab-panel" id="ownerGalleryTab">
+        <div class="glass-panel">
+          <div class="panel-title-row">
+            <h3>Administrar Fotos de Clientas</h3>
+            <button type="button" class="btn btn-primary btn-3d" id="openUploadGalleryBtn">+ Subir Foto de Clienta</button>
+          </div>
+          <div class="gallery-grid" id="ownerGalleryGrid"></div>
+        </div>
+      </div>
+
+      <!-- TAB 4 DUEÑA: PRECIOS Y SERVICIOS -->
+      <div class="owner-tab-panel" id="ownerPricesTab">
+        <div class="glass-panel">
+          <div class="panel-title-row">
+            <h3>Editar Precios y Servicios</h3>
+            <span class="badge-soft">Los cambios se ven al instante en la web</span>
+          </div>
+          <div id="adminServicesList" class="admin-list"></div>
+        </div>
+      </div>
+
+      <!-- TAB 5 DUEÑA: RESPUESTAS CHAT, PIN Y RESPALDO -->
+      <div class="owner-tab-panel" id="ownerSettingsTab">
+        <div class="owner-settings-grid">
+          <div class="glass-panel">
+            <h3>Respuestas Automáticas del Chat</h3>
+            <div id="adminFaqList" class="admin-list"></div>
+            <form id="addFaqForm" class="styled-form admin-add-box">
+              <h4>Añadir nueva respuesta</h4>
+              <div class="form-row">
+                <div class="form-group">
+                  <label for="newFaqKeyword">Palabras clave (separadas por coma)</label>
+                  <input type="text" id="newFaqKeyword" required placeholder="Ej. horario, abierto, sábado" />
+                </div>
+                <div class="form-group">
+                  <label for="newFaqQuestion">Pregunta rápida visible</label>
+                  <input type="text" id="newFaqQuestion" required placeholder="Ej. ¿Cuál es el horario?" />
+                </div>
+              </div>
+              <div class="form-group">
+                <label for="newFaqAnswer">Respuesta automática</label>
+                <textarea id="newFaqAnswer" rows="2" required placeholder="Atendemos de lunes a sábado con cita previa..."></textarea>
+              </div>
+              <button type="submit" class="btn btn-primary btn-sm">Añadir Respuesta</button>
+            </form>
+          </div>
+
+          <div class="glass-panel">
+            <h3>Horario, Ubicación, PIN y Respaldo</h3>
+            <form id="salonInfoForm" class="styled-form" style="margin-bottom:20px">
+              <div class="form-group">
+                <label for="editScheduleText">Horario de atención</label>
+                <input type="text" id="editScheduleText" required placeholder="Ej. Lunes a Sábado · 10:00 – 20:00" />
+              </div>
+              <div class="form-group">
+                <label for="editLocationText">Dirección / Ubicación</label>
+                <input type="text" id="editLocationText" required placeholder="Ej. Calle Mayor 12, Madrid" />
+              </div>
+              <div class="form-group">
+                <label for="editMapsUrl">Enlace de Google Maps</label>
+                <input type="url" id="editMapsUrl" required placeholder="https://maps.google.com/..." />
+              </div>
+              <button type="submit" class="btn btn-primary btn-sm">Guardar Horario y Ubicación</button>
+            </form>
+
+            <hr class="divider" />
+            <form id="changePinForm" class="styled-form" style="margin-bottom:20px">
+              <div class="form-group">
+                <label for="newOwnerPin">Cambiar PIN de acceso de Carolina (4 a 8 dígitos)</label>
+                <input type="password" id="newOwnerPin" minlength="4" maxlength="8" required placeholder="Ej. 2026" />
+              </div>
+              <button type="submit" class="btn btn-primary btn-sm">Actualizar PIN</button>
+            </form>
+
+            <hr class="divider" />
+            <p class="muted-text">Descarga una copia de seguridad de todas tus citas, recordatorios, precios y galería o recarga los datos desde Supabase.</p>
+            <div class="backup-actions">
+              <button type="button" class="btn btn-secondary" id="exportDataBtn">Exportar Copia (JSON)</button>
+              <button type="button" class="btn btn-outline-sm" id="syncCloudBtn">🔄 Sincronizar Supabase</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div>
+        <strong>CENTRO LUCI NAIL</strong> · Carolina López
+        <p>Estética de uñas profesional · Manicure, Pedicure, Nivelación Base Rubber, Acrigel y Retoques.</p>
+      </div>
+      <div class="footer-links">
+        <a href="tel:+34613369630">613 369 630</a>
+        <a href="mailto:cl1820508@gmail.com">cl1820508@gmail.com</a>
+        <a href="#citas">Reservar</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ASISTENTE VIRTUAL / CHAT FLOTANTE -->
+  <div class="chat-widget" id="chatWidget">
+    <button type="button" class="chat-fab btn-3d" id="chatToggleBtn" aria-label="Abrir asistente de respuestas">
+      <span class="chat-fab-icon">💬</span>
+      <span class="chat-fab-label">¿Dudas?</span>
+    </button>
+
+    <div class="chat-panel hidden" id="chatPanel" role="dialog" aria-label="Asistente de respuestas Luci Nail">
+      <div class="chat-header">
+        <div>
+          <strong>Asistente Luci Nail</strong>
+          <small>Respuestas rápidas · Carolina López</small>
+        </div>
+        <button type="button" class="icon-btn" id="chatCloseBtn" aria-label="Cerrar chat">✕</button>
+      </div>
+      <div class="chat-messages" id="chatMessages"></div>
+      <div class="chat-quick-chips" id="chatQuickChips"></div>
+      <form class="chat-input-form" id="chatForm">
+        <input type="text" id="chatInput" placeholder="Pregunta precios, citas, retoques..." autocomplete="off" />
+        <button type="submit" class="btn btn-primary btn-sm">Enviar</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL: ACCESO DUEÑA (PIN) -->
+  <div class="modal-overlay hidden" id="ownerLoginModal">
+    <div class="modal-card modal-sm">
+      <div class="modal-header">
+        <div>
+          <h3>🔒 Acceso Dueña — Carolina López</h3>
+          <small>Introduce tu PIN privado para abrir tu calendario y gestión</small>
+        </div>
+        <button type="button" class="icon-btn" data-close-modal="ownerLoginModal">✕</button>
+      </div>
+      <form id="ownerLoginForm" class="styled-form">
+        <div class="form-group">
+          <label for="ownerPinInput">PIN de acceso (inicial: 1234)</label>
+          <input type="password" id="ownerPinInput" required placeholder="Introduce tu PIN" autocomplete="off" />
+        </div>
+        <p class="error-text hidden" id="ownerLoginError">PIN incorrecto. Inténtalo de nuevo.</p>
+        <div class="modal-actions">
+          <button type="button" class="btn btn-outline-sm" data-close-modal="ownerLoginModal">Cancelar</button>
+          <button type="submit" class="btn btn-primary">Entrar al Panel</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL: EDITAR CITA -->
+  <div class="modal-overlay hidden" id="editAppointmentModal">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3>Modificar Cita</h3>
+        <button type="button" class="icon-btn" data-close-modal="editAppointmentModal">✕</button>
+      </div>
+      <form id="editAppointmentForm" class="styled-form">
+        <input type="hidden" id="editAppId" />
+        <div class="form-row">
+          <div class="form-group">
+            <label for="editAppName">Clienta</label>
+            <input type="text" id="editAppName" required />
+          </div>
+          <div class="form-group">
+            <label for="editAppPhone">Teléfono</label>
+            <input type="tel" id="editAppPhone" required />
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label for="editAppEmail">Email</label>
+            <input type="email" id="editAppEmail" />
+          </div>
+          <div class="form-group">
+            <label for="editAppService">Servicio</label>
+            <select id="editAppService" required></select>
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label for="editAppDate">Fecha</label>
+            <input type="date" id="editAppDate" required />
+          </div>
+          <div class="form-group">
+            <label for="editAppTime">Hora</label>
+            <input type="time" id="editAppTime" required />
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label for="editAppStatus">Estado</label>
+            <select id="editAppStatus">
+              <option value="Pendiente">Pendiente</option>
+              <option value="Confirmada">Confirmada</option>
+              <option value="Completada">Completada</option>
+              <option value="Cancelada">Cancelada</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="editAppNotes">Notas</label>
+            <input type="text" id="editAppNotes" />
+          </div>
+        </div>
+        <div class="modal-actions">
+          <button type="button" class="btn btn-outline-sm" data-close-modal="editAppointmentModal">Cancelar</button>
+          <button type="submit" class="btn btn-primary">Guardar Cambios</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL: CREAR / EDITAR RECORDATORIO -->
+  <div class="modal-overlay hidden" id="reminderModal">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3 id="reminderModalTitle">Modificar Recordatorio</h3>
+        <button type="button" class="icon-btn" data-close-modal="reminderModal">✕</button>
+      </div>
+      <form id="reminderForm" class="styled-form">
+        <input type="hidden" id="remId" />
+        <div class="form-row">
+          <div class="form-group">
+            <label for="remClientName">Clienta *</label>
+            <input type="text" id="remClientName" required />
+          </div>
+          <div class="form-group">
+            <label for="remClientPhone">WhatsApp *</label>
+            <input type="tel" id="remClientPhone" required />
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label for="remClientEmail">Gmail</label>
+            <input type="email" id="remClientEmail" />
+          </div>
+          <div class="form-group">
+            <label for="remService">Servicio de retoque</label>
+            <input type="text" id="remService" value="Retoque / Recorte" required />
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label for="remInterval">Frecuencia (días)</label>
+            <input type="number" id="remInterval" min="5" max="90" value="21" required />
+          </div>
+          <div class="form-group">
+            <label for="remNextDate">Próxima fecha de aviso *</label>
+            <input type="date" id="remNextDate" required />
+          </div>
+        </div>
+        <div class="form-group">
+          <label for="remMessage">Mensaje personalizado</label>
+          <textarea id="remMessage" rows="3" required></textarea>
+        </div>
+        <div class="modal-actions">
+          <button type="button" class="btn btn-outline-sm" data-close-modal="reminderModal">Cancelar</button>
+          <button type="submit" class="btn btn-primary">Guardar Recordatorio</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL: SUBIR FOTO A GALERÍA (SOLO DUEÑA) -->
+  <div class="modal-overlay hidden" id="galleryUploadModal">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3>Subir Imagen de Clienta</h3>
+        <button type="button" class="icon-btn" data-close-modal="galleryUploadModal">✕</button>
+      </div>
+      <form id="galleryUploadForm" class="styled-form">
+        <div class="form-group">
+          <label for="galImageFile">Seleccionar foto desde tu dispositivo *</label>
+          <input type="file" id="galImageFile" accept="image/*" required />
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label for="galClientName">Nombre de la clienta *</label>
+            <input type="text" id="galClientName" required placeholder="Ej. Laura M." />
+          </div>
+          <div class="form-group">
+            <label for="galService">Servicio realizado *</label>
+            <select id="galService" required>
+              <option value="Manicure">Manicure</option>
+              <option value="Pedicure">Pedicure</option>
+              <option value="Nivelación Base Rubber">Nivelación Base Rubber</option>
+              <option value="Acrigel">Acrigel</option>
+              <option value="Retoque">Retoque</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-group">
+          <label for="galCaption">Descripción o comentario</label>
+          <input type="text" id="galCaption" placeholder="Ej. Base Rubber rosa palo con brillo espejo" />
+        </div>
+        <div class="modal-actions">
+          <button type="button" class="btn btn-outline-sm" data-close-modal="galleryUploadModal">Cancelar</button>
+          <button type="submit" class="btn btn-primary">Publicar en Galería</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL LIGHTBOX GALERÍA -->
+  <div class="modal-overlay hidden" id="lightboxModal">
+    <div class="lightbox-card">
+      <button type="button" class="icon-btn lightbox-close" data-close-modal="lightboxModal">✕</button>
+      <img id="lightboxImg" src="" alt="Trabajo de uñas Centro Luci Nail" />
+      <div class="lightbox-caption">
+        <strong id="lightboxTitle"></strong>
+        <p id="lightboxDesc"></p>
+      </div>
+    </div>
+  </div>
+
+  <!-- TOAST -->
+  <div class="toast-container" id="toastContainer" aria-live="polite"></div>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.49.8/dist/umd/supabase.min.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
