@@ -195,12 +195,17 @@
 
               <div class="form-row">
                 <div class="form-group">
-                  <label for="clientEmail">Tu correo (Gmail)</label>
-                  <input type="email" id="clientEmail" placeholder="tuemail@gmail.com" />
-                </div>
-                <div class="form-group">
                   <label for="serviceSelect">Servicio deseado *</label>
                   <select id="serviceSelect" required></select>
+                </div>
+                <div class="form-group">
+                  <label for="reminderInterval">¿Quieres recordatorio de retoque?</label>
+                  <select id="reminderInterval">
+                    <option value="15">Sí, cada 15 días</option>
+                    <option value="21" selected>Sí, cada 21 días (Recomendado)</option>
+                    <option value="30">Sí, cada 30 días</option>
+                    <option value="0">No necesito recordatorio</option>
+                  </select>
                 </div>
               </div>
 
@@ -215,20 +220,9 @@
                 </div>
               </div>
 
-              <div class="form-row">
-                <div class="form-group">
-                  <label for="reminderInterval">¿Quieres recordatorio de retoque?</label>
-                  <select id="reminderInterval">
-                    <option value="15">Sí, cada 15 días</option>
-                    <option value="21" selected>Sí, cada 21 días (Recomendado)</option>
-                    <option value="30">Sí, cada 30 días</option>
-                    <option value="0">No necesito recordatorio</option>
-                  </select>
-                </div>
-                <div class="form-group">
-                  <label for="appointmentNotes">Diseño o comentario (opcional)</label>
-                  <input type="text" id="appointmentNotes" placeholder="Ej. Rosa palo con detalle dorado" />
-                </div>
+              <div class="form-group">
+                <label for="appointmentNotes">Diseño o comentario (opcional)</label>
+                <input type="text" id="appointmentNotes" placeholder="Ej. Rosa palo con detalle dorado" />
               </div>
 
               <button type="submit" class="btn btn-primary btn-3d btn-full">
@@ -247,14 +241,13 @@
                 <div class="receipt-details" id="postBookingSummary"></div>
               </div>
               <div class="post-booking-actions">
-                <a id="pbWhatsappSalon" href="#" target="_blank" rel="noopener noreferrer" class="btn btn-whatsapp-sm">💬 Ir al WhatsApp de Carolina</a>
+                <a id="pbWhatsappSalon" href="#" target="_blank" rel="noopener noreferrer" class="btn btn-whatsapp-sm">💬 Confirmar en WhatsApp de Carolina</a>
                 <a id="pbGcal" href="#" target="_blank" rel="noopener noreferrer" class="btn btn-cal-sm">📅 + Google Calendar</a>
                 <button type="button" id="pbIcsBtn" class="btn btn-outline-sm">Descargar .ICS</button>
-                <a id="pbGmailClient" href="#" target="_blank" rel="noopener noreferrer" class="btn btn-gmail-sm">✉️ Copia a mi Correo</a>
                 <button type="button" id="pbCopyReceiptBtn" class="btn btn-outline-sm">📋 Copiar comprobante</button>
               </div>
               <div class="post-booking-owner-row">
-                <span>¿También quieres guardar el recibo en tu propio chat?</span>
+                <span>¿Quieres guardar el comprobante también en tu WhatsApp?</span>
                 <a id="pbWhatsappClient" href="#" target="_blank" rel="noopener noreferrer" class="btn btn-outline-sm">📲 Guardar en mi WhatsApp</a>
               </div>
             </div>

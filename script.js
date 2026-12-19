@@ -1356,7 +1356,7 @@
         id: `app-${Date.now()}`,
         clientName: document.getElementById('clientName').value.trim(),
         clientPhone: document.getElementById('clientPhone').value.trim(),
-        clientEmail: document.getElementById('clientEmail').value.trim(),
+        clientEmail: '',
         service: serviceName,
         price: srvObj ? srvObj.price : '',
         date: chosenDate,
@@ -1444,12 +1444,6 @@
 
       document.getElementById('pbWhatsappSalon').href = ownerWaUrl;
       document.getElementById('pbWhatsappClient').href = buildWhatsAppURL(newApp.clientPhone, clientReceipt);
-      document.getElementById('pbGmailClient').href = buildGmailURL(
-        newApp.clientEmail || SALON.email,
-        `Comprobante de tu cita en ${SALON.name} (#${code})`,
-        clientReceipt,
-        newApp.clientEmail ? SALON.email : ''
-      );
       document.getElementById('pbGcal').href = buildGoogleCalendarURL(newApp);
       document.getElementById('pbIcsBtn').onclick = () => downloadICS(newApp, `cita-luci-nail-${newApp.date}.ics`);
       document.getElementById('pbCopyReceiptBtn').onclick = async () => {
